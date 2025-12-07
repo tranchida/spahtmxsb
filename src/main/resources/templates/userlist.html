@@ -1,0 +1,8 @@
+<div id="userlist" th:each="user : ${users}">
+    <div class="p-4 mt-4 bg-gray-100 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold text-primary" th:text="${user.name}">${user.name}</h2>
+        <p class="text-gray-700" th:text="${user.email}">Email: ${user.email}</p>
+        <p class="text-gray-700" th:text="${user.status} ? 'Status : Oui' : 'Status : Non'"></p>
+        <button class="mt-2 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition" hx-post={ "/api/switch/" + user.ID } hx-target="#userlist">Switch status</button>
+    </div>
+</div>
